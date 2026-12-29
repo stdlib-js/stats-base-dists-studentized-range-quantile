@@ -1,42 +1,11 @@
+"use strict";var o=function(e,a){return function(){try{return a||e((a={exports:{}}).exports,a),a.exports}catch(v){throw (a=0, v)}};};var w=o(function(Y0,x){
+var U=require('@stdlib/math-base-special-sqrt/dist'),O=require('@stdlib/math-base-special-abs/dist'),R=require('@stdlib/math-base-special-ln/dist'),V=3.3871328727963665,z=133.14166789178438,B=1971.5909503065513,D=13731.69376550946,G=45921.95393154987,H=67265.7709270087,K=33430.57558358813,L=2509.0809287301227,Q=42.31333070160091,S=687.1870074920579,W=5394.196021424751,Y=21213.794301586597,Z=39307.89580009271,_=28729.085735721943,$=5226.495278852854,p=1.4234371107496835,r0=4.630337846156546,a0=5.769497221460691,e0=3.6478483247632045,i0=1.2704582524523684,v0=.2417807251774506,t0=.022723844989269184,u0=.0007745450142783414,f0=2.053191626637759,E0=1.6763848301838038,n0=.6897673349851,q0=.14810397642748008,s0=.015198666563616457,c0=.0005475938084995345,o0=10507500716444169e-25,l0=6.657904643501103,N0=5.463784911164114,b0=1.7848265399172913,d0=.29656057182850487,h0=.026532189526576124,P0=.0012426609473880784,m0=27115555687434876e-21,x0=20103343992922881e-23,w0=.599832206555888,k0=.1369298809227358,y0=.014875361290850615,I0=.0007868691311456133,A0=18463183175100548e-21,F0=1421511758316446e-22,M0=20442631033899397e-31;function X0(e){var a,v,r;return v=e-.5,O(v)<=.425?(r=.180625-v*v,a=v*(((((((L*r+K)*r+H)*r+G)*r+D)*r+B)*r+z)*r+V)/((((((($*r+_)*r+Z)*r+Y)*r+W)*r+S)*r+Q)*r+1)):(v<0?r=e:r=1-e,r<=0?a=0:(r=U(-R(r)),r<=5?(r-=1.6,a=(((((((u0*r+t0)*r+v0)*r+i0)*r+e0)*r+a0)*r+r0)*r+p)/(((((((o0*r+c0)*r+s0)*r+q0)*r+n0)*r+E0)*r+f0)*r+1)):(r-=5,a=(((((((x0*r+m0)*r+P0)*r+h0)*r+d0)*r+b0)*r+N0)*r+l0)/(((((((M0*r+F0)*r+A0)*r+I0)*r+y0)*r+k0)*r+w0)*r+1)),v<0&&(a=-a))),a}x.exports=X0
+});var h=o(function(Z0,y){
+var g0=require('@stdlib/math-base-special-ln/dist'),j0=w(),k=120,C0=.8843,J0=.2368,T0=1.214,U0=1.208,O0=1.4142;function R0(e,a,v){var r,i;return i=j0(.5+.5*e),a<k&&(i+=(i*i*i+i)/a/4),r=C0-J0*i,a<k&&(r-=T0/a+U0*i/a),i*(r*g0(v-1)+O0)}y.exports=R0
+});var M=o(function(_0,F){
+var V0=require('@stdlib/assert-is-positive-integer/dist').isPrimitive,l=require('@stdlib/stats-base-dists-studentized-range-cdf/dist'),P=require('@stdlib/math-base-assert-is-nan/dist'),N=require('@stdlib/math-base-special-abs/dist'),z0=require('@stdlib/constants-float64-pinf/dist'),B0=h(),I=1e-8,A=28;function D0(e,a,v,r){var i,n,q,f,t,u,E,s;if(P(a)||P(v)||a<2||v<2)return NaN;if(P(e)||e<0||e>1)return NaN;if(e===0)return 0;if(e===1)return z0;if(arguments.length<4)r=1;else if(!V0(r))return NaN;for(f=B0(e,v,a);u=l(f,a,v,r),u>e&&(f-=.4),f<0&&(f=.1),!(u<e););if(i=f,N(u-e)<I)return NaN;for(t=f+.5;E=l(t,a,v,r),E<e&&(t+=.4),t<0&&(t=1),!(E>e););for(t<f&&(t=f+.01),s=2;s<=A;)E=l(t,a,v,r),n=u-e,q=E-e,q-n!==0&&(i=(q*f-n*t)/(q-n)),N(n)<N(q)?(N(u-e)<I*5&&(s=A+2),f=i,u=l(f,a,v,r)):(f=t,u=E,t=i),s+=1;return i}F.exports=D0
+});var J=o(function($0,C){
+var X=require('@stdlib/utils-constant-function/dist'),m=require('@stdlib/math-base-assert-is-nan/dist'),G0=require('@stdlib/assert-is-positive-integer/dist').isPrimitive,b=require('@stdlib/stats-base-dists-studentized-range-cdf/dist'),d=require('@stdlib/math-base-special-abs/dist'),H0=require('@stdlib/constants-float64-pinf/dist'),K0=h(),g=1e-8,j=28;function L0(e,a,v){if(m(e)||m(a)||e<2||a<2)return X(NaN);if(arguments.length<3)v=1;else if(!G0(v))return X(NaN);return r;function r(i){var n,q,f,t,u,E,s,c;if(m(i)||i<0||i>1)return NaN;if(i===0)return 0;if(i===1)return H0;for(t=K0(i,a,e);E=b(t,e,a,v),E>i&&(t-=.4),t<0&&(t=.1),!(E<i););if(n=t,d(E-i)<g)return NaN;for(u=t+.5;s=b(u,e,a,v),s<i&&(u+=.4),u<0&&(u=1),!(s>i););for(u<t&&(u=t+.01),c=2;c<=j;)s=b(u,e,a,v),q=E-i,f=s-i,f-q!==0&&(n=(f*t-q*u)/(f-q)),d(q)<d(f)?(d(E-i)<g*5&&(c=j+2),t=n,E=b(t,e,a,v)):(t=u,E=s,u=n),c+=1;return n}}C.exports=L0
+});var Q0=require('@stdlib/utils-define-nonenumerable-read-only-property/dist'),T=M(),S0=J();Q0(T,"factory",S0);module.exports=T;
 /** @license Apache-2.0 */
-
-'use strict';
-
-/**
-* Evaluate the quantile function for a studentized range distribution.
-*
-* @module @stdlib/stats-base-dists-studentized-range-quantile
-*
-* @example
-* var quantile = require( '@stdlib/stats-base-dists-studentized-range-quantile' );
-*
-* var y = quantile( 0.5, 3.0, 2.0 );
-* // returns ~1.908
-*
-* y = quantile( 0.1, 3.0, 4.0 );
-* // returns ~0.627
-*
-* var myquantile = quantile.factory( 3.0, 3.0 );
-*
-* y = myquantile( 0.5 );
-* // returns ~1.791
-*
-* y = myquantile( 0.8 );
-* // returns ~3.245
-*/
-
-// MODULES //
-
-var setReadOnly = require( '@stdlib/utils-define-nonenumerable-read-only-property/dist' );
-var main = require( './main.js' );
-var factory = require( './factory.js' );
-
-
-// MAIN //
-
-setReadOnly( main, 'factory', factory );
-
-
-// EXPORTS //
-
-module.exports = main;
+//# sourceMappingURL=index.js.map
